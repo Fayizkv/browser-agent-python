@@ -13,13 +13,12 @@ Follow these steps to set up and run the project on your system.
 git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>
 
-2. Create a Virtual Environment
+### 2. Create a Virtual Environment
+```bash
 python3 -m venv .venv
 
-Activate the Virtual Environment
-
-Mac/Linux:
-
+### Activate the Virtual Environment
+```bash
 source .venv/bin/activate
 
 4. Install Dependencies
