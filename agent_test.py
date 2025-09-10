@@ -1,4 +1,4 @@
-from browser_use import Agent, ChatGoogle
+from browser_use import Agent, ChatGoogle, BrowserProfile
 from dotenv import load_dotenv
 import asyncio
 
@@ -6,7 +6,13 @@ load_dotenv()
 
 async def run_task(task: str):
     llm = ChatGoogle(model="gemini-2.5-flash")
-    agent = Agent(task=task, llm=llm)
+
+    # Use BrowserProfile instead of BrowserConfig
+    browser_profile = BrowserProfile(
+        user_data_dir="/Users/muhammedfayizkv/browser-use-profile"
+    )
+
+    agent = Agent(task=task, llm=llm, browser_profile=browser_profile)
     await agent.run()
 
 async def main():
@@ -19,4 +25,3 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-
